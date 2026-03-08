@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 16px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+    color: #eee;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: #aaa;
+}
+
+#controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+#controls button {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #2a2a40;
+    color: #ddd;
+    transition: background 0.15s;
+}
+
+#controls button:hover:not(:disabled) {
+    background: #3a3a5a;
+}
+
+#controls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#tick-display, #pop-display {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-left: 8px;
+}
+
+#params-panel {
+    max-width: 720px;
+    margin: 0 auto 12px;
+}
+
+#params-panel details {
+    background: #22223a;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+
+#params-panel summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #ccc;
+}
+
+.param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.param-grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.param-grid input {
+    margin-top: 2px;
+    padding: 4px 6px;
+    background: #1a1a2e;
+    color: #ddd;
+    border: 1px solid #555;
+    border-radius: 3px;
+    font-size: 0.85rem;
+}
+
+#btn-apply-params {
+    margin-top: 10px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #2a4a2a;
+    color: #cfc;
+}
+
+#btn-apply-params:hover {
+    background: #3a6a3a;
+}
+
+#btn-apply-live {
+    margin-top: 10px;
+    margin-left: 6px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #2a3a5a;
+    color: #cdf;
+}
+
+#btn-apply-live:hover {
+    background: #3a4a7a;
+}
+
+#grids {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+canvas {
+    border: 1px solid #444;
+    background: #000;
+    image-rendering: pixelated;
+}
+
+.tooltip {
+    position: fixed;
+    padding: 8px 12px;
+    background: rgba(30, 30, 50, 0.95);
+    border: 1px solid #666;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    color: #eee;
+    pointer-events: none;
+    z-index: 100;
+    white-space: pre-line;
+}
+
+.tooltip.hidden {
+    display: none;
+}

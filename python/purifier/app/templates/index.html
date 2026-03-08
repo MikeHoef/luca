@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Self-Purifying Model of Life</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <h1>Self-Purifying Model of Life</h1>
+
+    <div id="controls">
+        <button id="btn-play">&#9654; Play</button>
+        <button id="btn-pause" disabled>&#9646;&#9646; Pause</button>
+        <button id="btn-step">Step</button>
+        <button id="btn-reset">Reset</button>
+        <span id="tick-display">Tick: 0</span>
+        <span id="pop-display">Pop: 0</span>
+        <span id="fusions-display">Fusions: 0</span>
+    </div>
+
+    <div id="params-panel">
+        <details open>
+            <summary>Parameters</summary>
+            <div class="param-grid">
+                <label>Grid size <input type="number" id="p-grid-size" value="40" min="5" max="200" /></label>
+                <label>Resource bound <input type="number" id="p-resource-bound" value="100" min="1" max="10000" /></label>
+                <label>Initial decomposers <input type="number" id="p-initial-decomposers" value="60" min="0" max="5000" /></label>
+                <label>Regen amount <input type="number" id="p-regen-amount" value="5" min="0" /></label>
+                <label>Regen sites/step <input type="number" id="p-regen-sites" value="10" min="0" /></label>
+                <label>Resource cap <input type="number" id="p-resource-cap" value="100" min="1" max="10000" /></label>
+                <label>Movement cost <input type="number" id="p-movement-cost" value="1.0" min="0" max="100" step="0.1" /></label>
+                <label>Initial size <input type="number" id="p-initial-size" value="0" min="0" max="10000" /></label>
+                <label>Display size <input type="number" id="p-display-size" value="0.7" min="0.1" max="2.0" step="0.1" /></label>
+                <label>Brightness scale <input type="number" id="p-brightness-scale" value="1.0" min="0.1" max="10.0" step="0.1" /></label>
+            </div>
+            <button id="btn-apply-params">Apply &amp; Reset</button>
+            <button id="btn-apply-live">Apply (keep state)</button>
+        </details>
+    </div>
+
+    <div id="grids">
+        <div class="grid-container">
+            <h2>Resource Grid</h2>
+            <canvas id="resource-canvas"></canvas>
+        </div>
+        <div class="grid-container">
+            <h2>Decomposer Grid</h2>
+            <canvas id="decomposer-canvas"></canvas>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
